@@ -33,7 +33,7 @@
   }
   .stripe {
     height: 5px;
-    background: linear-gradient(to right, #9b1dff, #3b82f6, #22c55e, #f59e0b, #ef4444, #9b1dff);
+    background: linear-gradient(to right, #3730a3, #1e40af, #075985, #155e75, #115e59, #5b21b6, #3730a3);
     background-size: 400px 100%;
     background-repeat: repeat-x;
     animation: stripe-scroll 12s linear infinite;
@@ -220,10 +220,49 @@
     margin-top: 8px;
   }
 
-  /* Tablet/desktop */
+  /* ── Tablet ── */
   @media (min-width: 600px) {
     .container { padding: 48px 32px 32px; }
     .name { font-size: 38px; }
+  }
+
+  /* ── Desktop ── */
+  @media (min-width: 900px) {
+    /* Stripe: single gradient across the full width instead of tiling */
+    .stripe {
+      height: 8px;
+      background: linear-gradient(to right, #3730a3, #1e40af, #075985, #155e75, #115e59, #5b21b6, #3730a3);
+      background-size: 100% 100%;
+      animation: none;
+    }
+
+    /* Widen the container and switch to two columns */
+    .container {
+      max-width: 1000px;
+      padding: 56px 48px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+      column-gap: 56px;
+      align-items: start;
+    }
+
+    /* Left column: brand, name, tagline, CTA buttons */
+    .brand        { grid-column: 1; grid-row: 1; margin-bottom: 24px; }
+    .name         { grid-column: 1; grid-row: 2; font-size: 44px; }
+    .rule         { grid-column: 1; grid-row: 3; }
+    .tagline      { grid-column: 1; grid-row: 4; font-size: 15px; margin-bottom: 32px; }
+    .save-btn     { grid-column: 1; grid-row: 5; }
+    .actions      { grid-column: 1; grid-row: 6; margin-bottom: 0; }
+
+    /* Right column: services + contact */
+    .services-label { grid-column: 2; grid-row: 1; align-self: end; }
+    .services       { grid-column: 2; grid-row: 2 / span 4; grid-template-columns: 1fr 1fr; margin-bottom: 32px; }
+    .contact-strip  { grid-column: 2; grid-row: 6; margin-top: 0; border-top: 1px solid #1e2d3d; text-align: left; }
+
+    /* Contact strip left-aligned on desktop */
+    .contact-strip a,
+    .contact-strip .city { text-align: left; }
   }
 </style>
 </head>
